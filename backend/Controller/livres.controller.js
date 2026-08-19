@@ -10,7 +10,7 @@ const AddLivres = async (req, res, next) => {
 
   try {
     db.query(
-      "INSERT INTO livres (code_livre, titre, quantite, user_id, categories_id, auteur) VALUES (?, ?, ?, ?, ?, ?)",
+      "INSERT INTO Livres (code_livre, titre, quantite, user_id, categories_id, auteur) VALUES (?, ?, ?, ?, ?, ?)",
       [code_livre, titre, quantite, userId, categories_id, auteur],
       (err, result) => {
         if (err) {
@@ -33,9 +33,10 @@ const AddLivres = async (req, res, next) => {
 
 const GetLivres = async (req, res, next) => {
   const userId = req.user.id;
+
   try {
     db.query(
-      "SELECT * FROM Livres WHERE user_id = ?",
+      "SELECT * FROM Livre WHERE user_id = ?",
       [userId],
       (err, result) => {
         if (err) {

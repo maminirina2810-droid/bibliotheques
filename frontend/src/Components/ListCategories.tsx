@@ -14,7 +14,7 @@ function ListCategories() {
     try {
       const response = await fetch("http://localhost:3000/api/categories");
       const data = await response.json();
-      console.log(data.data);
+      console.log(data);
 
       setCategories(data.data);
     } catch (error) {

@@ -27,6 +27,7 @@ function Categories() {
 
       if (response.ok) {
         setMessage(data.message);
+        setNom("");
         return;
       }
       console.log(data);
