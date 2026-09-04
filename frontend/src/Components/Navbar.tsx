@@ -1,6 +1,5 @@
 /** @format */
 import { Link } from "react-router-dom";
-
 function Navbar() {
   return (
     <nav>
@@ -8,7 +7,8 @@ function Navbar() {
       <ul>
         <li>
           <Link to='/dashboard'>Dashboard</Link>
-          <Link to='/livre'>Livres</Link>
+          <Link to='/login'>Login</Link>
+          <Link to='/livres'>Livres</Link>
         </li>
       </ul>
     </nav>

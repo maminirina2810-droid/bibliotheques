@@ -1,12 +1,13 @@
 /** @format */
-
 const express = require("express");
 const router = express.Router();
-
-const { GetMembres, AddMembres } = require("../Controller/membre.controller");
 const verifyToken = require("../middlewares/verifyToken");
+const {
+  AddMembres,
+  AfficherMembres,
+} = require("../Controller/membre.controller");
 
-router.get("/membres", verifyToken, GetMembres);
 router.post("/membres", verifyToken, AddMembres);
+router.get("/membres", verifyToken, AfficherMembres);
 
 module.exports = router;

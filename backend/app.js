@@ -9,20 +9,23 @@ const cors = require("cors");
 require("./Config/db");
 
 const errorHandling = require("./middlewares/ErrorHandling");
-const authRoutes = require("./Routes/auth.routes");
-const categoryRoutes = require("./Routes/categories.routes");
-const LivresRoutes = require("./Routes/livre.routes");
-const EmprunterRoutes = require("./Routes/emprunter.routes");
-const RoutesMembre = require("./Routes/membre.routes");
+const auth = require("./Routes/auth.routes");
 
 app.use(express.json());
 app.use(cors());
 
-app.use("/api", authRoutes);
-app.use("/api", categoryRoutes);
-app.use("/api", RoutesMembre);
-app.use("/api", LivresRoutes);
-app.use("/api", EmprunterRoutes);
+const categories = require("./Routes/categories.routes");
+const membres = require("./Routes/membre.routes");
+const Livres = require("./Routes/livre.routes");
+
+app.get("/", (req, res) => {
+  res.json("Mon premier app express js");
+});
+
+app.use("/api", categories);
+app.use("/api", membres);
+app.use("/api", auth);
+app.use("/api", Livres);
 
 app.use(errorHandling);
 

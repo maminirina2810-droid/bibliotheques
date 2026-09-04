@@ -2,12 +2,15 @@
 
 const express = require("express");
 const router = express.Router();
+
 const {
-  AddCategory,
-  GetAllCategories,
+  AddCategories,
+  AfficherCategories,
+  AfficherByIdCategories,
 } = require("../Controller/categories.controller");
 
-router.post("/categories", AddCategory);
-router.get("/categories", GetAllCategories);
+router.get("/categories", AfficherCategories);
+router.get("/categories/:id", AfficherByIdCategories);
+router.post("/categories", AddCategories);
 
 module.exports = router;

@@ -1,114 +1,106 @@
 /** @format */
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
 
-function Membres() {
-  const [form, setForm] = useState({
-    matricule: "",
-    nom: "",
-    prenom: "",
-    telephone: "",
-    addresse: "",
-  });
-  const [message, setMessage] = useState("");
+const Membres = () => {
+  const [matricule, setMatricule] = useState<string>("");
+  const [nom, setNom] = useState<string>("");
+  const [prenom, setPrenom] = useState<string>("");
+  const [telephone, setTelephone] = useState<string>("");
+  const [addresse, setAddresse] = useState<string>("");
+  const [message, setMessage] = useState<string | null>(null);
 
   const token = localStorage.getItem("token");
 
-  const HandleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setForm({
-      ...form,
-      [e.target.name]: e.target.value,
-    });
-  };
-
   const AddMembres = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    if (matricule.trim() === "" || nom.trim() === "" || prenom.trim() === "") {
+      setMessage("Veuillez remplir tous les champs obligatoires.");
+      return;
+    }
 
     try {
       const response = await fetch("http://localhost:3000/api/membres", {
         method: "POST",
         headers: {
-          "Content-type": "application/json",
+          "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          matricule,
+          nom,
+          prenom,
+          telephone,
+          addresse,
+        }),
       });
+
       const data = await response.json();
 
-      console.log(data);
-
-      if (!response.ok) {
-        setMessage(data.error);
-        return;
+      if (response.ok) {
+        setMessage(data.message);
+        setMatricule("");
+        setNom("");
+        setPrenom("");
+        setTelephone("");
+        setAddresse("");
+      } else {
+        setMessage(data.message || "Une erreur est survenue.");
       }
-      setMessage(data.message);
     } catch (error) {
       console.log(error);
     }
   };
 
   return (
-    <div className='py-15'>
-      <div className='shadow-2xl p-5 w-1/2 bg-gray-100 m-auto rounded-2xl'>
-        <h3 className='text-[#7CD5C7] text-center text-2xl font-bold my-4'>
-          Ajouter des membres
-        </h3>
-        <form action='' className='flex flex-col gap-3' onSubmit={AddMembres}>
-          <input
-            type='number'
-            placeholder='Entrez un nom...'
-            className='border border-gray-400 p-2 rounded w-full'
-            name='matricule'
-            value={form.matricule}
-            onChange={HandleChange}
-          />
-          <input
-            type='text'
-            placeholder='Entrez un nom...'
-            className='border border-gray-400 p-2 rounded w-full'
-            name='nom'
-            value={form.nom}
-            onChange={HandleChange}
-          />
-          <input
-            type='text'
-            placeholder='Entrez un prénom...'
-            className='border border-gray-400 p-2 rounded w-full'
-            name='prenom'
-            value={form.prenom}
-            onChange={HandleChange}
-          />
-          <input
-            type='text'
-            placeholder='Entrez un telephone...'
-            className='border border-gray-400 p-2 rounded w-full'
-            name='telephone'
-            value={form.telephone}
-            onChange={HandleChange}
-          />
-          <input
-            type='text'
-            placeholder='Entrez un addresse...'
-            className='border border-gray-400 p-2 rounded w-full'
-            name='addresse'
-            value={form.addresse}
-            onChange={HandleChange}
-          />
-          <button
-            className='bg-[#7CD5C7] text-white p-2 w-full rounded'
-            type='submit'
-          >
-            Ajouter
-          </button>
-          <Link to='/liste/membre' className='text-center text-gray-700'>
-            Listes membres
-          </Link>
-          {message && <p className='text-center'>{message}</p>}
-        </form>
-      </div>
+    <div className='shadow-md p-2 w-1/2 mx-auto my-10'>
+      <form action='' className='flex flex-col gap-4' onSubmit={AddMembres}>
+        <input
+          type='text'
+          placeholder='Entrez le matricule...'
+          value={matricule}
+          onChange={(e) => setMatricule(e.target.value)}
+          className='border border-gray-300 p-2 rounded w-full'
+        />
+        <input
+          type='text'
+          placeholder='Entrez le nom...'
+          value={nom}
+          onChange={(e) => setNom(e.target.value)}
+          className='border border-gray-300 p-2 rounded w-full'
+        />
+        <input
+          type='text'
+          placeholder='Entrez le prénom...'
+          value={prenom}
+          onChange={(e) => setPrenom(e.target.value)}
+          className='border border-gray-300 p-2 rounded w-full'
+        />
+        <input
+          type='text'
+          placeholder='Entrez le téléphone...'
+          value={telephone}
+          onChange={(e) => setTelephone(e.target.value)}
+          className='border border-gray-300 p-2 rounded w-full'
+        />
+        <input
+          type='text'
+          placeholder="Entrez l'adresse..."
+          value={addresse}
+          onChange={(e) => setAddresse(e.target.value)}
+          className='border border-gray-300 p-2 rounded w-full'
+        />
+        <button
+          type='submit'
+          className='bg-orange-500 text-white p-2 rounded w-full'
+        >
+          Ajouter un membre
+        </button>
+        {message && <p className='text-center text-lg'>{message}</p>}
+      </form>
     </div>
   );
-}
+};
 
 export default Membres;
