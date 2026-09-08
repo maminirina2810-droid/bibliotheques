@@ -7,7 +7,6 @@ const AddMembres = async (req, res, next) => {
 
   try {
     const resultat = await service.AddMembres(
-      matricule,
       nom,
       prenom,
       telephone,

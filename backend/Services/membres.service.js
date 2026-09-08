@@ -2,16 +2,9 @@
 
 const pool = require("../Config/db");
 
-const AddMembres = async (
-  matricule,
-  nom,
-  prenom,
-  telephone,
-  addresse,
-  userId,
-) => {
+const AddMembres = async (nom, prenom, telephone, addresse, userId) => {
   const [resultat] = await pool.execute(
-    "INSERT INTO Membres(matricule,nom,prenom, telephone, addresse,user_id) VALUES(?,?,?,?,?,?)",
+    "INSERT INTO Membres(nom,prenom, telephone, addresse,user_id) VALUES(?,?,?,?,?,?)",
     [matricule, nom, prenom, telephone, addresse, userId],
   );
   return resultat;
